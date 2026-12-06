@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/codepaung.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <script src="release.js" defer></script>
+  <script src="screenshots.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -17,7 +18,8 @@
       <a class="brand" href="#top"><img src="assets/codepaung.png" width="36" height="36" alt="">CodePaung</a>
       <nav aria-label="Main navigation">
         <a href="#workspace">Workspace</a>
-        <a href="#install">Install</a>
+        <a href="#install">Setup</a>
+        <a href="#faq">FAQ</a>
         <a class="nav-download" href="#download">Download</a>
       </nav>
     </div>
@@ -26,7 +28,7 @@
     <section class="hero wrap" aria-labelledby="title">
       <div class="hero-copy">
         <p class="eyebrow">AI CODING WORKSPACE FOR MAC</p>
-        <h1>All your coding agents.<br><span>One workspace.</span></h1>
+        <h1 id="title">All your coding agents.<br><span>One workspace.</span></h1>
         <p class="intro">Work with your preferred AI coding agent, keep conversations organized by project, and review every change before you commit it.</p>
         <div class="actions">
           <a class="button primary" data-download href="https://github.com/aungkhant611658/code-paung-releases/releases/latest">Download for macOS</a>
@@ -36,8 +38,8 @@
       </div>
       <figure class="product">
         <picture>
-          <source media="(max-width: 600px)" srcset="assets/workspace-mobile.webp" width="950" height="950">
-          <img src="assets/workspace.webp" width="2448" height="1622" alt="CodePaung showing a Gemini chat and the steps it took to update a shopping cart project.">
+          <source media="(max-width: 600px)" srcset="assets/workspace-mobile.webp" width="950" height="789">
+          <img src="assets/workspace.webp" width="2200" height="1458" alt="CodePaung showing a Gemini chat and the steps it took to update a shopping cart project.">
         </picture>
         <figcaption>A CodePaung session in a sample project</figcaption>
       </figure>
@@ -56,25 +58,95 @@
       <div class="section-copy">
         <p class="eyebrow">THE WORKSPACE</p>
         <h2 id="workspace-heading">From a prompt to a commit.</h2>
-        <p>Open a local folder, choose an agent, and follow its work as it happens.</p>
+        <p>Open a local folder, choose an agent, and follow its plans, replies, and tool activity as the work happens.</p>
       </div>
       <div class="features">
         <article>
-          <span class="feature-type">PROJECTS</span>
-          <h3>Pick up where you left off</h3>
-          <p>Keep multiple chats in each project. Continue a conversation with another provider when you need a different model.</p>
+          <div class="feature-copy">
+            <span class="feature-type">PROJECTS</span>
+            <h3>Pick up where you left off</h3>
+            <p>Keep multiple chats in each project so a bug fix, a review, and a test plan each have their own conversation.</p>
+          </div>
+          <figure class="feature-shot">
+            <a href="assets/project-chats.webp" aria-label="Open full-size project chats screenshot">
+              <img src="assets/project-chats.webp" width="1600" height="955" loading="lazy" decoding="async" alt="CodePaung sidebar showing two chats under demo-shop, with a Gemini conversation open.">
+            </a>
+            <figcaption>Separate chats for the cart fix and its tests.</figcaption>
+          </figure>
         </article>
         <article>
-          <span class="feature-type">APPROVALS</span>
-          <h3>Decide what runs</h3>
-          <p>Trust a project before an agent can work in it. Review requests for commands and edits according to your selected permission mode.</p>
+          <div class="feature-copy">
+            <span class="feature-type">APPROVALS</span>
+            <h3>Decide what runs</h3>
+            <p>Trust a project before an agent can work in it. Review requests for commands and edits according to your selected permission mode.</p>
+          </div>
+          <figure class="feature-shot">
+            <a href="assets/command-approval.webp" aria-label="Open full-size command approval screenshot">
+              <img src="assets/command-approval.webp" width="1600" height="955" loading="lazy" decoding="async" alt="An approval request for a cart syntax check with options to allow once, allow for the session, or deny.">
+            </a>
+            <figcaption>Review the exact command before it runs.</figcaption>
+          </figure>
         </article>
         <article>
-          <span class="feature-type">GIT CHANGES</span>
-          <h3>Review before you commit</h3>
-          <p>Inspect changes per turn, per chat, or against the last commit. Revert individual files or commit only the ones you select.</p>
+          <div class="feature-copy">
+            <span class="feature-type">GIT CHANGES</span>
+            <h3>Review before you commit</h3>
+            <p>Inspect changes per turn, per chat, or against the last commit. Revert individual files or commit only the ones you select.</p>
+          </div>
+          <figure class="feature-shot">
+            <a href="assets/git-changes.webp" aria-label="Open full-size Git changes screenshot">
+              <img src="assets/git-changes.webp" width="1600" height="955" loading="lazy" decoding="async" alt="CodePaung Changes panel highlighting the old and new cart total calculations in src/cart.js.">
+            </a>
+            <figcaption>See the line changed by the agent in the Git diff.</figcaption>
+          </figure>
+        </article>
+        <article>
+          <div class="feature-copy">
+            <span class="feature-type">BRANCHES &amp; WORKTREES</span>
+            <h3>Open a branch in its own workspace</h3>
+            <p>Compare branches before switching. Open a branch in a separate Git worktree to give it its own project folder and uncommitted changes.</p>
+          </div>
+          <figure class="feature-shot">
+            <a href="assets/branch-worktrees.webp" aria-label="Open full-size branches and worktrees screenshot">
+              <img src="assets/branch-worktrees.webp" width="1600" height="1061" loading="lazy" decoding="async" alt="Branches dialog comparing main with feature/cart and offering Open in worktree and Switch branch.">
+            </a>
+            <figcaption>Compare commits and changed files before opening a branch.</figcaption>
+          </figure>
         </article>
       </div>
+      <section class="chat-workflows" aria-labelledby="chat-workflows-heading">
+        <h3 id="chat-workflows-heading">In the chat composer</h3>
+        <div class="chat-workflow-grid">
+          <article>
+            <h4>Switch providers mid-chat</h4>
+            <p>Move a conversation from Gemini to Codex, for example. Preview the history sent to the new provider before you send your next message.</p>
+            <figure class="feature-shot">
+              <a href="assets/provider-handoff.webp" aria-label="Open full-size provider handoff screenshot">
+                <img src="assets/provider-handoff.webp" width="1600" height="955" loading="lazy" decoding="async" alt="CodePaung showing a history preview before the next message goes from Gemini to Codex.">
+              </a>
+              <figcaption>The handoff preview shows what Codex will receive.</figcaption>
+            </figure>
+          </article>
+          <article>
+            <h4>Show the agent what you mean</h4>
+            <p>Type <kbd>@</kbd> to reference a project file. With providers that support images, paste or drop a screenshot into the same message.</p>
+            <figure class="feature-shot">
+              <a href="assets/composer-context.webp" aria-label="Open full-size composer screenshot">
+                <img src="assets/composer-context.webp" width="1600" height="955" loading="lazy" decoding="async" alt="CodePaung composer showing an attached image and a message referencing src/cart.js.">
+              </a>
+              <figcaption>A file reference and image in the same draft.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </section>
+      <aside class="workspace-tools" aria-labelledby="workspace-tools-heading">
+        <h3 id="workspace-tools-heading">Everyday workspace tools</h3>
+        <ul>
+          <li><strong>Queue a follow-up</strong><p>Write the next message while the agent works. CodePaung sends it after the current turn finishes successfully.</p></li>
+          <li><strong>Find a chat quickly</strong><p>Press <kbd>⌘ K</kbd> to search conversations and run workspace commands.</p></li>
+          <li><strong>See when a chat needs you</strong><p>The Dock badge shows chats waiting for you and completed chats you haven’t seen yet.</p></li>
+        </ul>
+      </aside>
     </section>
 
     <section class="install" id="install" aria-labelledby="install-heading">
@@ -82,13 +154,44 @@
         <div class="section-copy">
           <p class="eyebrow">GET STARTED</p>
           <h2 id="install-heading">Set up CodePaung on your Mac.</h2>
-          <p>You only need one provider to start.</p>
+          <p>Install the app, connect one provider, and open a project.</p>
         </div>
         <ol class="steps">
           <li><h3>Install the app</h3><p>Download the DMG, open it, and drag CodePaung into Applications.</p></li>
-          <li><h3>Open CodePaung</h3><p>If macOS blocks the first launch, go to <strong>System Settings → Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong>.</p></li>
-          <li><h3>Connect a provider and open a project</h3><p>Use an installed CLI for Claude Code, Codex, OpenCode, or Antigravity. Add an API key in CodePaung for Gemini or FreeModel. Then open and trust your project folder.</p></li>
+          <li><h3>Connect a provider</h3><p>Use the setup guide below to choose a CLI or connect an API key.</p></li>
+          <li><h3>Open your project</h3><p>Choose a local folder, review the trust prompt, and start a chat.</p></li>
         </ol>
+        <div class="setup-guide">
+          <h3>What each provider needs</h3>
+          <dl class="provider-setup">
+            <div><dt>Claude Code</dt><dd>Claude Code CLI and a Claude sign-in</dd></div>
+            <div><dt>Codex</dt><dd>Codex CLI and a ChatGPT sign-in</dd></div>
+            <div><dt>Antigravity</dt><dd>Antigravity CLI and a Google sign-in</dd></div>
+            <div><dt>OpenCode</dt><dd>OpenCode 2 CLI. Free models run without a sign-in.</dd></div>
+            <div><dt>Gemini</dt><dd>Google AI Studio API key</dd></div>
+            <div><dt>FreeModel</dt><dd>FreeModel API key</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section faq" id="faq" aria-labelledby="faq-heading">
+      <div class="section-copy">
+        <h2 id="faq-heading">Before you install</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>What if macOS blocks the first launch?</summary>
+          <p>After trying to open CodePaung, go to <strong>System Settings → Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong> for CodePaung.</p>
+        </details>
+        <details>
+          <summary>Where are chats stored?</summary>
+          <p>CodePaung saves chat history on your Mac. The selected provider processes your messages and the project context sent to it under that provider’s data policies.</p>
+        </details>
+        <details>
+          <summary>How do I update CodePaung?</summary>
+          <p>Choose <strong>CodePaung → Check for Updates…</strong> in the menu bar. Download the DMG, quit CodePaung, and replace the app in Applications. Your chats and settings are stored separately.</p>
+        </details>
       </div>
     </section>
 
@@ -98,11 +201,25 @@
         <div><h2 id="download-heading">Get CodePaung for Mac</h2><p>Available for Apple Silicon and Intel.</p></div>
         <div class="download-actions">
           <a class="button primary" data-download href="https://github.com/aungkhant611658/code-paung-releases/releases/latest">Download for macOS</a>
-          <a class="text-link" href="https://github.com/aungkhant611658/code-paung-releases/releases">View all releases</a>
+          <a class="text-link" href="releases.html">View all releases</a>
         </div>
       </div>
     </section>
   </main>
+  <dialog class="screenshot-viewer" aria-label="Screenshot preview">
+    <figure>
+      <form method="dialog">
+        <button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
+      </form>
+      <img alt="">
+      <figcaption></figcaption>
+      <div class="screenshot-controls" aria-label="Screenshot navigation" role="group">
+        <button type="button" data-step="-1">Previous</button>
+        <span class="screenshot-count" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-step="1">Next</button>
+      </div>
+    </figure>
+  </dialog>
   <footer class="wrap footer">
     <a class="brand" href="#top"><img src="assets/codepaung.png" width="29" height="29" loading="lazy" alt="">CodePaung</a>
     <a class="text-link" href="https://github.com/aungkhant611658/code-paung-releases">GitHub</a>

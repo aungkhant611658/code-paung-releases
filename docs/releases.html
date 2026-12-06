@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101211">
+  <meta name="description" content="Browse CodePaung releases, read release notes, and download installers for macOS.">
+  <title>Releases — CodePaung</title>
+  <link rel="icon" href="assets/codepaung.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="release.js" defer></script>
+</head>
+<body class="releases-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><img src="assets/codepaung.png" width="36" height="36" alt="">CodePaung</a>
+      <a class="text-link" href="index.html">Back to overview</a>
+    </div>
+  </header>
+  <main class="wrap releases-layout" id="main">
+    <h1>CodePaung releases</h1>
+    <p class="release-intro">Release notes and macOS downloads.</p>
+    <noscript><p class="release-status">Enable JavaScript to load releases here, or use the GitHub link below.</p></noscript>
+    <div class="release-list" data-release-list></div>
+    <p class="release-status" role="status" data-release-status></p>
+    <button class="button secondary release-more" type="button" data-release-more hidden>Load older releases</button>
+  </main>
+  <footer class="wrap footer">
+    <a class="brand" href="index.html"><img src="assets/codepaung.png" width="29" height="29" alt="">CodePaung</a>
+    <a class="text-link" href="https://github.com/aungkhant611658/code-paung-releases/releases">Releases on GitHub</a>
+  </footer>
+</body>
+</html>
