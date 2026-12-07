@@ -1,6 +1,10 @@
 const repository = 'aungkhant611658/code-paung-releases'
 const releasesPath = `/${repository}/releases`
 const releaseVersion = document.querySelector('[data-version]')
+const installers = [
+  { platform: 'macos', label: 'macOS Universal · DMG', filename: /^CodePaung-\d+\.\d+\.\d+-universal\.dmg$/ },
+  { platform: 'windows', label: 'Windows x64 Preview · EXE', filename: /^CodePaung-\d+\.\d+\.\d+-windows-x64-setup\.exe$/ }
+]
 
 function fetchReleases(suffix) {
   return fetch(`https://api.github.com/repos${releasesPath}${suffix}`, {
@@ -18,12 +22,17 @@ async function showLatestRelease() {
   const version = /^v?(\d+\.\d+\.\d+)$/.exec(release.tag_name)
   if (!version || release.draft || release.prerelease) return
 
-  releaseVersion.textContent = `Version ${version[1]}`
-  const filename = `CodePaung-${version[1]}-universal.dmg`
-  if (!Array.isArray(release.assets) || !release.assets.some(asset => asset?.name === filename)) return
+  releaseVersion.textContent = `v${version[1]} release notes`
+  const assets = Array.isArray(release.assets) ? release.assets : []
+  for (const { platform, filename } of installers) {
+    const asset = assets.find(asset =>
+      asset?.name?.startsWith(`CodePaung-${version[1]}-`) && filename.test(asset.name)
+    )
+    const url = downloadUrl(asset)
+    if (!url || !new URL(url).pathname.startsWith(`${releasesPath}/download/${release.tag_name}/`)) continue
 
-  const url = `https://github.com${releasesPath}/download/${release.tag_name}/${filename}`
-  for (const link of document.querySelectorAll('[data-download]')) link.href = url
+    for (const link of document.querySelectorAll(`[data-download="${platform}"]`)) link.href = url
+  }
 }
 
 function element(tag, value, className) {
@@ -75,9 +84,11 @@ function releaseCard(release) {
     const url = downloadUrl(asset)
     if (!url || !asset.name) continue
     const item = element('li')
-    const link = element('a', asset.name, 'text-link')
+    const installer = installers.find(({ filename }) => filename.test(asset.name))
+    const label = installer?.label || asset.name
+    const link = element('a', label, 'text-link')
     link.href = url
-    link.setAttribute('aria-label', `Download ${asset.name}`)
+    link.setAttribute('aria-label', `Download ${label}`)
     item.append(link)
     downloads.append(item)
   }

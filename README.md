@@ -1,22 +1,26 @@
-# CodePaung for macOS
+# CodePaung
 
-CodePaung is a desktop workspace for AI coding agents. Download the macOS installer from the [latest stable release](https://github.com/aungkhant611658/code-paung-releases/releases/latest).
+CodePaung is a desktop workspace for AI coding agents on macOS and Windows x64. Installers are available under **Assets** on the [latest release](https://github.com/aungkhant611658/code-paung-releases/releases/latest).
 
-## Download and install
+## Install on macOS
 
-1. Open the latest release and find **Assets**.
-2. Download `CodePaung-<version>-universal.dmg`. The same file works on both **Apple Silicon** and **Intel** Macs.
-3. Open the DMG and drag **CodePaung** into your **Applications** folder.
-4. Launch CodePaung from **Applications**.
+1. Download `CodePaung-<version>-universal.dmg` for Apple Silicon or Intel.
+2. Open the DMG and drag **CodePaung** into **Applications**.
+3. Launch CodePaung from **Applications**.
 
-CodePaung is distributed outside the Mac App Store. macOS may show a security prompt when you first open the app.
+CodePaung is distributed outside the Mac App Store. macOS may show a security prompt on first launch.
+
+## Install on Windows x64 (Preview)
+
+1. Download and run `CodePaung-<version>-windows-x64-setup.exe`.
+2. Install Git for Windows and make sure `git.exe` is on PATH.
+3. Open **CodePaung** from the Start menu. If you use a CLI provider, put its native executable on PATH or select it under **Settings → Providers**.
+
+The Windows preview installer is unsigned. Installation and app behavior are still awaiting verification on a native Windows PC.
 
 ## Update CodePaung
 
-1. Open **CodePaung → Check for Updates…** from the macOS menu bar.
-2. If a newer version is available, click **Download DMG**.
-3. Once the download finishes, quit CodePaung.
-4. Open the new DMG and drag **CodePaung** into **Applications**. Choose **Replace** when prompted.
-5. Reopen CodePaung. Your chats and settings are stored separately from the app.
+- **macOS.** Choose **CodePaung → Check for Updates…** and click **Download DMG**. Quit CodePaung, then drag the new app into **Applications** and choose **Replace**.
+- **Windows.** Choose **Help → Check for Updates…** and click **Download installer**. Quit CodePaung, then run the downloaded setup EXE.
 
-You can also download the installer directly from the [latest release](https://github.com/aungkhant611658/code-paung-releases/releases/latest). Release notes and previous installers are available on the [Releases page](https://github.com/aungkhant611658/code-paung-releases/releases).
+Release notes and previous installers are available on [GitHub Releases](https://github.com/aungkhant611658/code-paung-releases/releases).
