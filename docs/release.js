@@ -3,7 +3,8 @@ const releasesPath = `/${repository}/releases`
 const releaseVersion = document.querySelector('[data-version]')
 const installers = [
   { platform: 'macos', label: 'macOS Universal · DMG', filename: /^CodePaung-\d+\.\d+\.\d+-universal\.dmg$/ },
-  { platform: 'windows', label: 'Windows x64 Preview · EXE', filename: /^CodePaung-\d+\.\d+\.\d+-windows-x64-setup\.exe$/ }
+  { platform: 'windows', label: 'Windows x64 Preview · EXE', filename: /^CodePaung-\d+\.\d+\.\d+-windows-x64-setup\.exe$/ },
+  { platform: 'linux', label: 'Ubuntu / Debian x64 Preview · DEB', filename: /^CodePaung-\d+\.\d+\.\d+-linux-amd64\.deb$/ }
 ]
 
 function fetchReleases(suffix) {
@@ -26,12 +27,19 @@ async function showLatestRelease() {
   const assets = Array.isArray(release.assets) ? release.assets : []
   for (const { platform, filename } of installers) {
     const asset = assets.find(asset =>
-      asset?.name?.startsWith(`CodePaung-${version[1]}-`) && filename.test(asset.name)
+      typeof asset?.name === 'string' &&
+      asset.name.startsWith(`CodePaung-${version[1]}-`) &&
+      filename.test(asset.name) &&
+      (!asset.state || asset.state === 'uploaded')
     )
     const url = downloadUrl(asset)
-    if (!url || !new URL(url).pathname.startsWith(`${releasesPath}/download/${release.tag_name}/`)) continue
+    if (!url || new URL(url).pathname !== `${releasesPath}/download/${release.tag_name}/${asset.name}`) continue
 
-    for (const link of document.querySelectorAll(`[data-download="${platform}"]`)) link.href = url
+    for (const link of document.querySelectorAll(`[data-download="${platform}"]`)) {
+      link.href = url
+      const label = link.querySelector('[data-download-label]')
+      if (label) label.textContent = label.dataset.downloadLabel
+    }
   }
 }
 
